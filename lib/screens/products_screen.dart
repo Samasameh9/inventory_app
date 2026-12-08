@@ -80,7 +80,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
             child: TextField(
               controller: searchController,
               decoration: const InputDecoration(
-                hintText: 'Search by product name',
+                hintText: 'Search products',
                 prefixIcon: Icon(Icons.search),
                 border: OutlineInputBorder(),
               ),
@@ -145,23 +145,22 @@ class _ProductsScreenState extends State<ProductsScreen> {
         return Card(
           margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: ListTile(
-            leading: Icon(
-              product.isLow ? Icons.warning_amber : Icons.inventory_2,
-              color: product.isLow ? Colors.red : null,
+            contentPadding: const EdgeInsets.fromLTRB(12, 6, 14, 6),
+            leading: IconBadge(
+              icon: product.isLow
+                  ? Icons.warning_amber_rounded
+                  : Icons.inventory_2_outlined,
+              color: product.isLow ? AppColors.low : AppColors.primary,
             ),
-            title: Text(product.name),
+            title: Text(product.name,
+                style: const TextStyle(fontWeight: FontWeight.w700)),
             subtitle: Text(
               '${product.categoryName} • ${product.supplierName}\n'
               'Price: ${product.price.toStringAsFixed(2)}',
+              style: const TextStyle(color: AppColors.muted, height: 1.4),
             ),
             isThreeLine: true,
-            trailing: Text(
-              'Qty: ${product.quantity}',
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: product.isLow ? Colors.red : Colors.green,
-              ),
-            ),
+            trailing: QtyBadge(quantity: product.quantity, low: product.isLow),
             // Pass the selected product to the details screen
             onTap: () => openScreen(ProductDetailsScreen(product: product)),
           ),
