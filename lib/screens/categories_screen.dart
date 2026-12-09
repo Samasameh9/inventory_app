@@ -131,17 +131,17 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
         return Card(
           margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: ListTile(
-            leading: const Icon(Icons.category),
-            title: Text(category.name),
+            leading: const IconBadge(icon: Icons.category_outlined, color: AppColors.primary),
+            title: Text(category.name, style: const TextStyle(fontWeight: FontWeight.w700)),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 IconButton(
-                  icon: const Icon(Icons.edit),
+                  icon: const Icon(Icons.edit_outlined),
                   onPressed: () => showCategoryDialog(category),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.delete, color: Colors.red),
+                  icon: const Icon(Icons.delete_outline, color: AppColors.danger),
                   onPressed: () => deleteCategory(category),
                 ),
               ],

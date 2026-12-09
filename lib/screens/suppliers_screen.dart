@@ -150,18 +150,18 @@ class _SuppliersScreenState extends State<SuppliersScreen> {
         return Card(
           margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: ListTile(
-            leading: const CircleAvatar(child: Icon(Icons.local_shipping)),
-            title: Text(supplier.name),
-            subtitle: Text(supplier.phone),
+            leading: const IconBadge(icon: Icons.local_shipping_outlined, color: AppColors.primary),
+            title: Text(supplier.name, style: const TextStyle(fontWeight: FontWeight.w700)),
+            subtitle: Text(supplier.phone, style: const TextStyle(color: AppColors.muted)),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 IconButton(
-                  icon: const Icon(Icons.edit),
+                  icon: const Icon(Icons.edit_outlined),
                   onPressed: () => showSupplierDialog(supplier),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.delete, color: Colors.red),
+                  icon: const Icon(Icons.delete_outline, color: AppColors.danger),
                   onPressed: () => deleteSupplier(supplier),
                 ),
               ],

@@ -130,7 +130,6 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
               controller: nameController,
               decoration: const InputDecoration(
                 labelText: 'Product name',
-                border: OutlineInputBorder(),
               ),
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
@@ -145,7 +144,6 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               decoration: const InputDecoration(
                 labelText: 'Price',
-                border: OutlineInputBorder(),
               ),
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
@@ -163,7 +161,6 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
               keyboardType: TextInputType.number,
               decoration: const InputDecoration(
                 labelText: 'Quantity in stock',
-                border: OutlineInputBorder(),
               ),
               validator: (value) => validateWholeNumber(value, 'Quantity'),
             ),
@@ -173,7 +170,6 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
               keyboardType: TextInputType.number,
               decoration: const InputDecoration(
                 labelText: 'Minimum quantity (low stock alert)',
-                border: OutlineInputBorder(),
               ),
               validator: (value) => validateWholeNumber(value, 'Minimum quantity'),
             ),
@@ -182,7 +178,6 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
               initialValue: selectedCategoryId,
               decoration: const InputDecoration(
                 labelText: 'Category',
-                border: OutlineInputBorder(),
               ),
               items: categories
                   .map((c) => DropdownMenuItem<int>(value: c.id, child: Text(c.name)))
@@ -195,7 +190,6 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
               initialValue: selectedSupplierId,
               decoration: const InputDecoration(
                 labelText: 'Supplier',
-                border: OutlineInputBorder(),
               ),
               items: suppliers
                   .map((s) => DropdownMenuItem<int>(value: s.id, child: Text(s.name)))
